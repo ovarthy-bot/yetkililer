@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yetki Dağılımı | CardView</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Aircraft Maintenance Authorisation Dashboard</p>
+        <h1>Yetki Dağılımı CardView</h1>
+        <p class="hero-text">Personel bazında gruplanmış yetki kartları, hızlı arama, filtreleme ve aynı formattaki Excel dosyasını içe aktarma desteği.</p>
+      </div>
+      <div class="hero-actions">
+        <label class="import-button" for="excelInput">
+          <span>Excel Import</span>
+          <small>.xlsx / .xls</small>
+        </label>
+        <input id="excelInput" type="file" accept=".xlsx,.xls" />
+        <button id="resetDataBtn" class="ghost-button" type="button">Orijinal Veriye Dön</button>
+      </div>
+    </header>
+
+    <section class="status-bar" id="statusBar">
+      <span id="statusText">Veri hazırlanıyor...</span>
+    </section>
+
+    <section class="kpi-grid" aria-label="Özet bilgiler">
+      <article class="kpi-card">
+        <span class="kpi-label">Personel</span>
+        <strong id="kpiPeople">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Yetki Satırı</span>
+        <strong id="kpiRows">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Filtre Sonucu</span>
+        <strong id="kpiVisible">-</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Kaynak</span>
+        <strong id="kpiSource">-</strong>
+      </article>
+    </section>
+
+    <section class="toolbar" aria-label="Arama ve filtreleme araçları">
+      <div class="field wide-field">
+        <label for="searchInput">Genel Arama</label>
+        <input id="searchInput" type="search" placeholder="İsim, sicil, uçak tipi, yetki no, departman..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="shiftFilter">Shift</label>
+        <select id="shiftFilter"></select>
+      </div>
+      <div class="field">
+        <label for="categoryFilter">Kategori</label>
+        <select id="categoryFilter"></select>
+      </div>
+      <div class="field">
+        <label for="authGroupFilter">Yetki Grubu</label>
+        <select id="authGroupFilter"></select>
+      </div>
+      <div class="field">
+        <label for="authTypeFilter">Yetki Tipi</label>
+        <select id="authTypeFilter"></select>
+      </div>
+      <div class="field">
+        <label for="aircraftFilter">Uçak / İş Grubu</label>
+        <input id="aircraftFilter" list="aircraftList" placeholder="A330, B737, Cabin..." autocomplete="off" />
+        <datalist id="aircraftList"></datalist>
+      </div>
+      <div class="field">
+        <label for="divisionFilter">Division</label>
+        <input id="divisionFilter" list="divisionList" placeholder="Division ara" autocomplete="off" />
+        <datalist id="divisionList"></datalist>
+      </div>
+      <div class="field">
+        <label for="departmentFilter">Department</label>
+        <input id="departmentFilter" list="departmentList" placeholder="Department ara" autocomplete="off" />
+        <datalist id="departmentList"></datalist>
+      </div>
+      <div class="field">
+        <label for="sortSelect">Sıralama</label>
+        <select id="sortSelect">
+          <option value="nameAsc">İsim A-Z</option>
+          <option value="nameDesc">İsim Z-A</option>
+          <option value="authDesc">Yetki Sayısı Çoktan Aza</option>
+          <option value="authAsc">Yetki Sayısı Azdan Çoğa</option>
+          <option value="registrationAsc">Sicil No Artan</option>
+        </select>
+      </div>
+      <div class="field compact-field">
+        <label for="pageSizeSelect">Sayfa</label>
+        <select id="pageSizeSelect">
+          <option value="12">12</option>
+          <option value="24" selected>24</option>
+          <option value="48">48</option>
+          <option value="96">96</option>
+        </select>
+      </div>
+      <button id="clearFiltersBtn" class="ghost-button clear-button" type="button">Filtreleri Temizle</button>
+    </section>
+
+    <section class="result-header">
+      <div>
+        <h2>Personel Kartları</h2>
+        <p id="resultInfo">-</p>
+      </div>
+      <div class="pagination top-pagination" id="topPagination"></div>
+    </section>
+
+    <main id="cardsContainer" class="cards-grid" aria-live="polite"></main>
+
+    <footer class="pagination" id="pagination"></footer>
+  </div>
+
+  <template id="emptyTemplate">
+    <section class="empty-state">
+      <h3>Kayıt bulunamadı</h3>
+      <p>Arama veya filtre değerlerini azaltarak tekrar deneyin.</p>
+    </section>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
